@@ -1,9 +1,12 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NomsPatientsInterceptor } from './common/noms-patients.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // Nom du patient lu en temps réel à l'Accueil (aucune copie fiable ici).
+  app.useGlobalInterceptors(new NomsPatientsInterceptor());
   app.setGlobalPrefix('kine/api');
   app.enableCors({
     origin: '*',
